@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SenCons_Loc - Produits Locaux Sénégalais& monde</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇸🇳</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E67E22;
+            --primary-dark: #D35400;
+            --primary-light: #F39C12;
+            --secondary: #2ECC71;
+            --secondary-dark: #27AE60;
+            --secondary-light: #58D68D;
+            --tertiary: #3498DB;
+            --tertiary-dark: #2980B9;
+            --accent: #9B59B6;
+            --danger: #E74C3C;
+            --danger-dark: #C0392B;
+            --warning: #F1C40F;
+            --success: #2ECC71;
+            --info: #1ABC9C;
+            --bg-primary: #FFF8F0;
+            --bg-secondary: #FFFFFF;
+            --bg-dark: #2C3E50;
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --facebook: #3B5998;
+            --whatsapp: #25D366;
+            --instagram: #E4405F;
+            --wave: #1A73E8;
+            --orange-money: #FF6600;
+            --shadow-sm: 0 2px 5px rgba(0,0,0,0.08);
+            --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 30px;
+            --radius-full: 50%;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #FFF8F0, #FFEAA7);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-bar a { color: white; transition: all 0.3s ease; margin-left: 15px; }
+        .top-bar a:hover { transform: translateY(-2px); color: var(--warning); }
+
+        .main-header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 55px; height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-full);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; color: white;
+            box-shadow: var(--shadow-md);
+            animation: pulse 2s infinite;
+        }
+        .logo { font-size: 28px; font-weight: 800; }
+        .logo .sen { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo .artisan { background: linear-gradient(135deg, var(--secondary), var(--secondary-dark)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        .search-box { flex: 1; max-width: 450px; position: relative; }
+        .search-box input {
+            width: 100%; padding: 12px 20px;
+            border: 2px solid transparent; border-radius: var(--radius-xl);
+            font-size: 14px; transition: all 0.3s ease;
+            background: white; box-shadow: var(--shadow-sm);
+        }
+        .search-box input:focus { outline: none; border-color: var(--primary); box-shadow: var(--shadow-md); }
+
+        .profile-area { display: flex; align-items: center; gap: 15px; cursor: pointer; transition: all 0.3s ease; }
+        .profile-area:hover { transform: translateY(-2px); }
+        .profile-avatar {
+            width: 55px; height: 55px; border-radius: var(--radius-full);
+            overflow: hidden; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; box-shadow: var(--shadow-sm);
+        }
+        .profile-avatar:hover { transform: scale(1.05); box-shadow: var(--shadow-md); }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-avatar i { font-size: 32px; color: white; }
+
+        .icons { display: flex; gap: 20px; font-size: 22px; }
+        .icons div { position: relative; cursor: pointer; transition: all 0.3s ease; }
+        .icons div:hover { transform: translateY(-3px); color: var(--primary); }
+        .badge {
+            position: absolute; top: -8px; right: -12px;
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: white; font-size: 10px; padding: 2px 6px;
+            border-radius: var(--radius-full); min-width: 18px; text-align: center; font-weight: bold;
+        }
+
+        .nav-menu {
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            padding: 0 50px; border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-menu ul { display: flex; list-style: none; gap: 35px; padding: 15px 0; flex-wrap: wrap; }
+        .nav-menu ul li a {
+            text-decoration: none; color: var(--text-primary); font-weight: 600;
+            transition: all 0.3s ease; position: relative;
+        }
+        .nav-menu ul li a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+        .nav-menu ul li a:hover::after { width: 100%; }
+        .nav-menu ul li a:hover { color: var(--primary); }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(230,126,34,0.85), rgba(46,204,113,0.85)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMnZm8bOlCl03IK2Hx7qc9N4F4HfRlmy5q_w&s');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            padding: 100px 50px; text-align: center; color: white;
+        }
+        .hero h1 { font-size: 52px; font-weight: 800; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); animation: fadeInUp 0.8s ease; }
+        .hero p { font-size: 20px; margin-top: 15px; animation: fadeInUp 0.8s ease 0.2s both; }
+        .hero-badges { display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.4s both; }
+        .hero-badge {
+            background: rgba(255,255,255,0.95); color: var(--primary); padding: 12px 25px;
+            border-radius: var(--radius-xl); font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-badge:hover { transform: translateY(-3px); background: white; box-shadow: var(--shadow-lg); }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 30px; }
+        .shop-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; }
+
+        .filters-sidebar {
+            background: var(--bg-secondary); border-radius: var(--radius-lg);
+            padding: 25px; height: fit-content; position: sticky; top: 90px;
+            box-shadow: var(--shadow-md); transition: all 0.3s ease;
+        }
+        .filters-sidebar:hover { box-shadow: var(--shadow-lg); }
+        .filter-group { margin-bottom: 25px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 15px; }
+        .filter-group h4 { margin-bottom: 12px; color: var(--primary); font-weight: 600; }
+        .price-inputs { display: flex; gap: 10px; }
+        .price-inputs input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: var(--radius-sm); }
+
+        .products-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+        .product-card {
+            background: var(--bg-secondary); border-radius: var(--radius-lg);
+            overflow: hidden; transition: all 0.3s ease; cursor: pointer;
+            box-shadow: var(--shadow-sm); animation: fadeInUp 0.6s ease;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-xl); }
+        .product-media { position: relative; height: 280px; overflow: hidden; background: linear-gradient(135deg, #f5f5f5, #e0e0e0); }
+        .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover .product-media img { transform: scale(1.1); }
+        .product-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: white; padding: 5px 12px; border-radius: var(--radius-xl);
+            font-size: 11px; font-weight: bold; z-index: 2;
+        }
+        .product-wishlist-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: white; width: 35px; height: 35px; border-radius: var(--radius-full);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: all 0.3s ease; z-index: 2; box-shadow: var(--shadow-sm);
+        }
+        .product-wishlist-btn:hover { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); color: white; transform: scale(1.1); }
+        .product-info { padding: 18px; }
+        .product-title { font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+        .product-price { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 22px; font-weight: bold; margin: 8px 0; }
+        .product-rating { color: var(--warning); margin-bottom: 10px; font-size: 14px; }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: var(--radius-xl);
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease; font-size: 14px;
+            position: relative; overflow: hidden;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 0; height: 0; border-radius: 50%;
+            background: rgba(255,255,255,0.3); transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:hover::before { width: 300px; height: 300px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-success { background: linear-gradient(135deg, var(--success), var(--secondary-dark)); color: white; }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); color: white; }
+
+        .payment-methods { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+        .payment-method {
+            display: flex; align-items: center; gap: 10px; padding: 12px 20px;
+            border: 2px solid #ddd; border-radius: var(--radius-md); cursor: pointer; transition: all 0.3s ease;
+        }
+        .payment-method:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .payment-method.selected { border-color: var(--primary); background: linear-gradient(135deg, rgba(230,126,34,0.1), rgba(46,204,113,0.1)); }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--bg-secondary); width: 90%; max-width: 900px;
+            max-height: 85vh; overflow-y: auto; border-radius: var(--radius-lg);
+            padding: 30px; animation: fadeInUp 0.3s ease;
+        }
+
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 20px 0; }
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 20px; border-radius: var(--radius-md);
+            text-align: center; transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+        .admin-table { overflow-x: auto; margin: 20px 0; }
+        .admin-table table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius-md); }
+        .admin-table th, .admin-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+
+        .user-card {
+            background: linear-gradient(135deg, white, #f9f9f9);
+            padding: 15px; border-radius: var(--radius-md); margin: 10px 0;
+            display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid rgba(0,0,0,0.1); transition: all 0.3s ease;
+        }
+        .user-card:hover { transform: translateX(5px); box-shadow: var(--shadow-sm); }
+
+        .social-links { display: flex; gap: 20px; margin-top: 15px; }
+        .social-links a { font-size: 28px; transition: all 0.3s ease; }
+        .social-links a:hover { transform: translateY(-5px) scale(1.1); }
+        .social-icon.facebook { color: var(--facebook); }
+        .social-icon.whatsapp { color: var(--whatsapp); }
+        .social-icon.instagram { color: var(--instagram); }
+
+        footer {
+            background: linear-gradient(135deg, var(--bg-dark), #1A252F);
+            color: white; padding: 50px 50px 20px; margin-top: 60px;
+            position: relative;
+        }
+        footer::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 5px; background: linear-gradient(90deg, var(--primary), var(--secondary), var(--tertiary), var(--accent));
+        }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .footer-bottom { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+        .pagination button { padding: 8px 15px; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s ease; }
+        .pagination button:hover { transform: translateY(-2px); }
+
+        .toast {
+            position: fixed; bottom: 20px; right: 20px;
+            padding: 15px 25px; border-radius: var(--radius-md);
+            z-index: 3000; animation: slideInLeft 0.3s ease;
+            color: white; font-weight: 500; box-shadow: var(--shadow-lg);
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 10px; }
+
+        @media (max-width: 768px) {
+            .shop-layout { grid-template-columns: 1fr; }
+            .main-header { flex-direction: column; }
+            .hero h1 { font-size: 32px; }
+            .top-bar { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div><i class="fas fa-map-marker-alt"></i> Dakar, Tamba Sénégal | Livraison gratuite dès 50 000 CFA</div>
+    <div>
+        <i class="fas fa-phone"></i> +221 77 232 53 18
+        <i class="fas fa-envelope" style="margin-left:15px;"></i> sencons_loc@gmail.com
+        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://wa.me/221772325318" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</div>
+
+<div class="main-header">
+    <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-hands-helping"></i></div>
+        <div class="logo"><span class="sen">Sen</span><span class="artisan">Cons_Loc</span> 🇸🇳</div>
+    </div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Rechercher un produit artisanal...">
+        <div id="autocompleteList" style="position: absolute; background: white; width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 1000; display: none;"></div>
+    </div>
+    <div class="profile-area" onclick="openProfileModal()">
+        <div class="profile-avatar" id="profileAvatar"><i class="fas fa-user-circle"></i></div>
+        <span class="profile-name" id="profileName">Mon compte</span>
+    </div>
+    <div class="icons">
+        <div onclick="openWishlist()"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></div>
+        <div onclick="openCart()"><i class="fas fa-shopping-cart"></i><span class="badge" id="cartCount">0</span></div>
+    </div>
+</div>
+
+<div class="nav-menu">
+    <ul>
+        <li><a href="#" onclick="filterByCategory('all')">🏠 Accueil</a></li>
+        <li><a href="#" onclick="filterByCategory('chaussures')">👞 Chaussures</a></li>
+        <li><a href="#" onclick="filterByCategory('vêtements')">👗 Vêtements</a></li>
+        <li><a href="#" onclick="filterByCategory('cosmétiques')">💄 Cosmétiques</a></li>
+        <li><a href="#" onclick="filterByCategory('accessoires')">💍 Accessoires</a></li>
+        <li><a href="#" onclick="filterByCategory('décoration')">🏺 Décoration</a></li>
+        <li><a href="#" onclick="openLoyalty()">⭐ Fidélité</a></li>
+        <li><a href="#" id="adminLink">🔧 Admin</a></li>
+    </ul>
+</div>
+
+<div class="hero">
+    <h1>Bienvenue dans SenCons_Loc, l'artisanat est à votre portée!</h1>
+    <p>Promouvoir la consommation locale, notre priorité.</p>
+    <div class="hero-badges">
+        <div class="hero-badge">🇸🇳 100% Artisanal</div>
+        <div class="hero-badge">🚚 Livraison gratuite</div>
+        <div class="hero-badge">💳 Wave & Orange Money</div>
+        <div class="hero-badge">⭐ Programme Fidélité</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="shop-layout">
+        <div class="filters-sidebar">
+            <h3><i class="fas fa-filter"></i> Filtres</h3>
+            <div class="filter-group">
+                <h4>💰 Prix (CFA)</h4>
+                <div class="price-inputs">
+                    <input type="number" id="minPrice" placeholder="Min" value="0">
+                    <input type="number" id="maxPrice" placeholder="Max" value="500000">
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4>🏷️ Marques</h4>
+                <div id="brandFilters">
+                    <label><input type="checkbox" value="SénéChic"> SénéMode</label><br>
+                    <label><input type="checkbox" value="AfriKrea"> AfriCréation</label><br>
+                    <label><input type="checkbox" value="NaturSéné"> Monde</label><br>
+                    <label><input type="checkbox" value="ArtisanDakar"> ArtisanSénégal</label>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4>⭐ Note minimale</h4>
+                <select id="ratingFilter">
+                    <option value="0">Toutes</option>
+                    <option value="4">4 étoiles +</option>
+                    <option value="3">3 étoiles +</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <h4>📦 Disponibilité</h4>
+                <label><input type="checkbox" id="inStockOnly"> En stock uniquement</label>
+            </div>
+            <div class="filter-group">
+                <h4>📊 Trier par</h4>
+                <select id="sortBy">
+                    <option value="pertinence">Pertinence</option>
+                    <option value="price_asc">Prix croissant</option>
+                    <option value="price_desc">Prix décroissant</option>
+                    <option value="rating">Meilleures notes</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="applyFilters()" style="width:100%">Appliquer</button>
+        </div>
+
+        <div>
+            <div class="products-header">
+                <h2 id="categoryTitle">✨ Nos Produits Locaux</h2>
+                <div>🛍️ <span id="productCount">0</span> produits</div>
+            </div>
+            <div id="productsContainer" class="products-grid"></div>
+            <div id="pagination" class="pagination"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Modal -->
+<div id="adminModal" class="modal">
+    <div class="modal-content" style="max-width: 1200px;">
+        <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2><i class="fas fa-shield-alt"></i> Administration</h2>
+            <button id="adminLogoutBtn" class="btn btn-danger" onclick="logoutAdmin()" style="display:none;">🚪 Déconnexion</button>
+        </div>
+        <div id="adminLogin">
+            <input type="password" id="adminPassword" placeholder="Mot de passe admin" style="padding:12px; margin:10px 0; width:100%; border-radius:8px; border:1px solid #ddd;">
+            <button class="btn btn-primary" onclick="loginAdmin()">Connexion</button>
+        </div>
+        <div id="adminContent" style="display:none">
+            <div class="admin-stats">
+                <div class="stat-card"><h3>💰 CA Total</h3><p id="totalRevenue">0 CFA</p></div>
+                <div class="stat-card"><h3>📦 Commandes</h3><p id="totalOrders">0</p></div>
+                <div class="stat-card"><h3>👥 Utilisateurs</h3><p id="totalUsers">0</p></div>
+                <div class="stat-card"><h3>📦 Produits</h3><p id="totalProducts">0</p></div>
+            </div>
+            
+            <h3>➕ Ajouter un produit</h3>
+            <div class="admin-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                <input type="text" id="prodName" placeholder="Nom du produit">
+                <input type="number" id="prodPrice" placeholder="Prix (CFA)">
+                <select id="prodCategory">
+                    <option value="chaussures">Chaussures</option>
+                    <option value="vêtements">Vêtements</option>
+                    <option value="cosmétiques">Cosmétiques</option>
+                    <option value="accessoires">Accessoires</option>
+                    <option value="décoration">Décoration</option>
+                </select>
+                <input type="text" id="prodBrand" placeholder="Marque">
+                <input type="number" id="prodStock" placeholder="Stock">
+                <input type="text" id="prodImage" placeholder="URL image">
+                <input type="number" id="prodRating" placeholder="Note (0-5)" step="0.1" value="4.0">
+                <textarea id="prodDescription" placeholder="Description" rows="2"></textarea>
+                <button class="btn btn-success" onclick="addProduct()">➕ Ajouter</button>
+            </div>
+            
+            <h3>✏️ Modifier un produit</h3>
+            <div class="edit-form" id="editProductForm" style="display:none; background: #f9f9f9; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <h4>Formulaire de modification</h4>
+                <div class="admin-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <input type="hidden" id="editId">
+                    <input type="text" id="editName" placeholder="Nom">
+                    <input type="number" id="editPrice" placeholder="Prix">
+                    <select id="editCategory">
+                        <option value="chaussures">Chaussures</option>
+                        <option value="vêtements">Vêtements</option>
+                        <option value="cosmétiques">Cosmétiques</option>
+                        <option value="accessoires">Accessoires</option>
+                        <option value="décoration">Décoration</option>
+                    </select>
+                    <input type="text" id="editBrand" placeholder="Marque">
+                    <input type="number" id="editStock" placeholder="Stock">
+                    <input type="text" id="editImage" placeholder="URL image">
+                    <input type="number" id="editRating" placeholder="Note" step="0.1">
+                    <textarea id="editDescription" placeholder="Description" rows="2"></textarea>
+                    <button class="btn btn-primary" onclick="updateProduct()">💾 Mettre à jour</button>
+                    <button class="btn btn-outline" onclick="cancelEdit()">Annuler</button>
+                </div>
+            </div>
+            
+            <h3>👥 Gestion des utilisateurs</h3>
+            <div id="usersList"></div>
+            
+            <h3>📋 Liste des produits</h3>
+            <div class="admin-table">
+                <table id="productsTable">
+                    <thead><tr><th>ID</th><th>Image</th><th>Nom</th><th>Prix</th><th>Stock</th><th>Catégorie</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <h2><i class="fas fa-shopping-cart"></i> Mon Panier</h2>
+        <div id="cartItems"></div>
+        <div id="cartSummary"></div>
+        <div class="payment-methods">
+            <div class="payment-method" data-method="card" onclick="selectPaymentMethod('card')"><i class="fas fa-credit-card"></i><span>Carte bancaire</span></div>
+            <div class="payment-method" data-method="wave" onclick="selectPaymentMethod('wave')"><i class="fas fa-waveform"></i><span>Wave</span></div>
+            <div class="payment-method" data-method="orange" onclick="selectPaymentMethod('orange')"><i class="fas fa-mobile-alt"></i><span>Orange Money</span></div>
+        </div>
+        <div id="waveForm" style="display:none"><input type="tel" id="waveNumber" placeholder="Numéro Wave" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ddd;"></div>
+        <div id="orangeForm" style="display:none"><input type="tel" id="orangeNumber" placeholder="Numéro Orange Money" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ddd;"></div>
+        <input type="text" id="promoCode" placeholder="Code promo (SEN10)" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ddd;">
+        <button class="btn btn-outline" onclick="applyPromo()">Appliquer</button>
+        <div style="display:flex; gap:10px; margin-top:15px;">
+            <button class="btn btn-primary" onclick="checkout()">✅ Valider la commande</button>
+            <button class="btn btn-outline" onclick="closeModal('cartModal')">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal"><div class="modal-content" id="productModalContent"></div></div>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="modal">
+    <div class="modal-content">
+        <h2><i class="fas fa-user-circle"></i> Mon Profil</h2>
+        <div class="profile-preview" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+            <img id="profilePreviewImg" class="profile-preview-img" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); margin-bottom: 15px;">
+            <input type="file" id="profilePhotoUpload" accept="image/*" style="display:none">
+            <button class="upload-btn" style="background: var(--primary); color: white; padding: 8px 20px; border-radius: 25px; cursor: pointer; border: none;" onclick="document.getElementById('profilePhotoUpload').click()">📸 Changer photo</button>
+        </div>
+        <input type="text" id="authName" placeholder="Nom complet" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ddd;">
+        <input type="email" id="authEmail" placeholder="Email" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ddd;">
+        <input type="password" id="authPassword" placeholder="Mot de passe" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ddd;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="registerUser()">S'inscrire</button>
+            <button class="btn btn-outline" onclick="loginUser()">Se connecter</button>
+            <button class="btn btn-danger" onclick="logoutUser()" id="logoutBtn" style="display:none;">Déconnexion</button>
+            <button class="btn btn-outline" onclick="closeModal('profileModal')">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== SYSTÈME DE STOCKAGE ==========
+    let products = [
+        { id: 1, name: "Boubou Cérémonie", category: "vêtements", price: 35000, brand: "SénéChic", rating: 4.8, stock: 12, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400", description: "Magnifique boubou traditionnel en tissu tissé main par des artisans locaux. Parfait pour les grandes occasions." },
+        { id: 2, name: "Sandales en cuir", category: "chaussures", price: 18500, brand: "AfriKrea", rating: 4.5, stock: 5, image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400", description: "Sandales artisanales en cuir de qualité supérieure, faites main au Sénégal." },
+        { id: 3, name: "Savon noir artisanal", category: "cosmétiques", price: 4500, brand: "NaturSéné", rating: 4.9, stock: 30, image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400", description: "Savon noir 100% naturel à base de karité et de plantes locales." },
+        { id: 4, name: "Baskets tressées", category: "chaussures", price: 42000, brand: "SénéChic", rating: 4.7, stock: 8, image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400", description: "Baskets uniques avec tressage traditionnel sénégalais." },
+        { id: 5, name: "Robe en pagne", category: "vêtements", price: 28500, brand: "AfriKrea", rating: 4.6, stock: 3, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400", description: "Robe élégante en pagne wax, confectionnée avec soin." },
+        { id: 6, name: "Baume karité", category: "cosmétiques", price: 8900, brand: "NaturSéné", rating: 4.4, stock: 22, image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400", description: "Baume nourrissant au karité bio, idéal pour la peau et les cheveux." },
+        { id: 7, name: "Collier en perles", category: "accessoires", price: 12500, brand: "ArtisanDakar", rating: 4.7, stock: 15, image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400", description: "Collier artisanal en perles de verre recyclé." },
+        { id: 8, name: "Masque africain", category: "décoration", price: 55000, brand: "ArtisanDakar", rating: 4.9, stock: 4, image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400", description: "Masque traditionnel décoratif, sculpture en bois d'acajou." },
+        { id: 9, name: "Sac en tissu", category: "accessoires", price: 18500, brand: "SénéChic", rating: 4.6, stock: 10, image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400", description: "Sac à main en tissu tissé main, motifs traditionnels." },
+        { id: 10, name: "Boucle d'oreilles", category: "accessoires", price: 7500, brand: "AfriKrea", rating: 4.8, stock: 20, image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400", description: "Boucles d'oreilles en perles et métal recyclé." }
+    ];
+    
+    let users = [{ id: 1, name: "Admin", email: "admin@senartisan.com", password: "admin123", role: "admin", active: true, profilePhoto: "", loyaltyPoints: 0, createdAt: new Date().toISOString() }];
+    let cart = [], wishlist = [], orders = [];
+    let currentUser = null, loyaltyPoints = 0, selectedPaymentMethod = "card";
+    let currentCategory = "all", currentPage = 1, itemsPerPage = 6;
+    let isAdminLoggedIn = false;
+
+    // Fonctions de persistance
+    function saveAllData() {
+        localStorage.setItem('sencons_products', JSON.stringify(products));
+        localStorage.setItem('sencons_users', JSON.stringify(users));
+        localStorage.setItem('sencons_orders', JSON.stringify(orders));
+        localStorage.setItem('sencons_cart', JSON.stringify(cart));
+        localStorage.setItem('sencons_wishlist', JSON.stringify(wishlist));
+        localStorage.setItem('sencons_loyalty', loyaltyPoints);
+        if (currentUser) localStorage.setItem('sencons_current_user', JSON.stringify(currentUser));
+    }
+
+    function loadAllData() {
+        const savedProducts = localStorage.getItem('sencons_products');
+        if (savedProducts) products = JSON.parse(savedProducts);
+        const savedUsers = localStorage.getItem('sencons_users');
+        if (savedUsers) users = JSON.parse(savedUsers);
+        const savedOrders = localStorage.getItem('sencons_orders');
+        if (savedOrders) orders = JSON.parse(savedOrders);
+        const savedCart = localStorage.getItem('sencons_cart');
+        if (savedCart) cart = JSON.parse(savedCart);
+        const savedWishlist = localStorage.getItem('sencons_wishlist');
+        if (savedWishlist) wishlist = JSON.parse(savedWishlist);
+        const savedLoyalty = localStorage.getItem('sencons_loyalty');
+        if (savedLoyalty) loyaltyPoints = parseInt(savedLoyalty);
+        const savedUser = localStorage.getItem('sencons_current_user');
+        if (savedUser) currentUser = JSON.parse(savedUser);
+        updateCounters();
+        renderProducts();
+        if (currentUser) updateProfileDisplay();
+    }
+
+    function showToast(msg, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.style.background = type === "success" ? "#2ECC71" : type === "error" ? "#E74C3C" : "#F39C12";
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function updateProfileDisplay() {
+        if (currentUser) {
+            document.getElementById("profileName").innerHTML = currentUser.name;
+            if (currentUser.profilePhoto) {
+                document.getElementById("profileAvatar").innerHTML = `<img src="${currentUser.profilePhoto}" alt="photo">`;
+            } else {
+                document.getElementById("profileAvatar").innerHTML = `<i class="fas fa-user-circle"></i>`;
+            }
+            document.getElementById("logoutBtn").style.display = "inline-block";
+        } else {
+            document.getElementById("profileName").innerHTML = "Mon compte";
+            document.getElementById("profileAvatar").innerHTML = `<i class="fas fa-user-circle"></i>`;
+            document.getElementById("logoutBtn").style.display = "none";
+        }
+    }
+
+    function updateCounters() {
+        document.getElementById("cartCount").innerText = cart.reduce((s, i) => s + i.quantity, 0);
+        document.getElementById("wishlistCount").innerText = wishlist.length;
+    }
+
+    function renderProducts() {
+        let filtered = [...products];
+        if (currentCategory !== "all") filtered = filtered.filter(p => p.category === currentCategory);
+        
+        const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+        if (searchTerm) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchTerm) || p.brand.toLowerCase().includes(searchTerm));
+        
+        const minPrice = parseInt(document.getElementById("minPrice").value) || 0;
+        const maxPrice = parseInt(document.getElementById("maxPrice").value) || 500000;
+        filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+        
+        const selectedBrands = Array.from(document.querySelectorAll("#brandFilters input:checked")).map(cb => cb.value);
+        if (selectedBrands.length) filtered = filtered.filter(p => selectedBrands.includes(p.brand));
+        
+        const ratingMin = parseInt(document.getElementById("ratingFilter").value);
+        if (ratingMin > 0) filtered = filtered.filter(p => p.rating >= ratingMin);
+        
+        if (document.getElementById("inStockOnly").checked) filtered = filtered.filter(p => p.stock > 0);
+        
+        const sortBy = document.getElementById("sortBy").value;
+        if (sortBy === "price_asc") filtered.sort((a, b) => a.price - b.price);
+        if (sortBy === "price_desc") filtered.sort((a, b) => b.price - a.price);
+        if (sortBy === "rating") filtered.sort((a, b) => b.rating - a.rating);
+        
+        document.getElementById("productCount").innerText = filtered.length;
+        
+        const start = (currentPage - 1) * itemsPerPage;
+        const paginated = filtered.slice(start, start + itemsPerPage);
+        const totalPages = Math.ceil(filtered.length / itemsPerPage);
+        
+        const container = document.getElementById("productsContainer");
+        container.innerHTML = paginated.map(product => `
+            <div class="product-card" onclick="showProductDetail(${product.id})">
+                <div class="product-media">
+                    <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/400?text=Image+non+disponible'">
+                    ${product.stock === 0 ? '<div class="product-badge">Rupture</div>' : product.stock < 5 ? '<div class="product-badge" style="background:#F39C12;">Dernières pièces</div>' : ''}
+                    <div class="product-wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(${product.id})">
+                        <i class="${wishlist.includes(product.id) ? 'fas fa-heart' : 'far fa-heart'}"></i>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-rating">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))} (${product.rating})</div>
+                    <div class="product-price">${product.price.toLocaleString()} CFA</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart(${product.id})"><i class="fas fa-shopping-cart"></i> Ajouter</button>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+        
+        const paginationDiv = document.getElementById("pagination");
+        paginationDiv.innerHTML = "";
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement("button");
+            btn.innerText = i;
+            btn.className = i === currentPage ? "btn btn-primary" : "btn btn-outline";
+            btn.onclick = () => { currentPage = i; renderProducts(); };
+            paginationDiv.appendChild(btn);
+        }
+    }
+
+    function addToCart(productId, qty = 1) {
+        const product = products.find(p => p.id === productId);
+        if (!product || product.stock < qty) return showToast("Stock insuffisant", "error");
+        const existing = cart.find(i => i.id === productId);
+        if (existing) existing.quantity += qty;
+        else cart.push({ ...product, quantity: qty });
+        saveAllData();
+        updateCounters();
+        showToast(`${product.name} ajouté au panier`);
+    }
+
+    function toggleWishlist(productId) {
+        if (wishlist.includes(productId)) {
+            wishlist = wishlist.filter(id => id !== productId);
+            showToast("Retiré des favoris", "info");
+        } else {
+            wishlist.push(productId);
+            showToast("Ajouté aux favoris");
+        }
+        saveAllData();
+        renderProducts();
+    }
+
+    function openCart() {
+        const container = document.getElementById("cartItems");
+        if (cart.length === 0) {
+            container.innerHTML = "<p style='text-align:center; padding:40px;'><i class='fas fa-shopping-cart fa-3x' style='color:#ddd;'></i><br>🛒 Panier vide</p>";
+        } else {
+            container.innerHTML = cart.map(item => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:15px; border-bottom:1px solid #eee;">
+                    <div><strong>${item.name}</strong><br>${item.price.toLocaleString()} CFA x ${item.quantity}</div>
+                    <div><strong>${(item.price * item.quantity).toLocaleString()} CFA</strong></div>
+                    <div>
+                        <button onclick="updateCartQuantity(${item.id}, ${item.quantity - 1})" style="background:#f0f0f0; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">-</button>
+                        <span style="margin:0 10px;">${item.quantity}</span>
+                        <button onclick="updateCartQuantity(${item.id}, ${item.quantity + 1})" style="background:#f0f0f0; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">+</button>
+                        <button onclick="removeFromCart(${item.id})" style="background:#E74C3C; color:white; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; margin-left:10px;">×</button>
+                    </div>
+                </div>
+            `).join("");
+            const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+            const shipping = subtotal > 50000 ? 0 : 2000;
+            document.getElementById("cartSummary").innerHTML = `
+                <div style="padding:15px; background:#f9f9f9; border-radius:12px; margin-top:15px;">
+                    <p>Sous-total: <strong>${subtotal.toLocaleString()} CFA</strong></p>
+                    <p>Livraison: <strong>${shipping === 0 ? "Gratuite" : shipping.toLocaleString() + " CFA"}</strong></p>
+                    <hr style="margin:10px 0;">
+                    <h3>Total: ${(subtotal + shipping).toLocaleString()} CFA</h3>
+                </div>
+            `;
+        }
+        document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function updateCartQuantity(id, newQuantity) {
+        if (newQuantity <= 0) return removeFromCart(id);
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            const product = products.find(p => p.id === id);
+            if (newQuantity <= product.stock) {
+                item.quantity = newQuantity;
+                saveAllData();
+                openCart();
+            } else {
+                showToast("Stock insuffisant", "error");
+            }
+        }
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(i => i.id !== id);
+        saveAllData();
+        openCart();
+    }
+
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+        document.querySelectorAll(".payment-method").forEach(el => el.classList.remove("selected"));
+        document.querySelector(`.payment-method[data-method="${method}"]`).classList.add("selected");
+        document.getElementById("waveForm").style.display = method === "wave" ? "block" : "none";
+        document.getElementById("orangeForm").style.display = method === "orange" ? "block" : "none";
+    }
+
+    function applyPromo() {
+        const code = document.getElementById("promoCode").value;
+        if (code === "SEN10") showToast("Code promo 10% appliqué sur votre prochain achat!");
+        else showToast("Code invalide", "error");
+    }
+
+    function checkout() {
+        if (cart.length === 0) return showToast("Panier vide", "error");
+        if (selectedPaymentMethod === "wave" && !document.getElementById("waveNumber").value) return showToast("Numéro Wave requis", "error");
+        if (selectedPaymentMethod === "orange" && !document.getElementById("orangeNumber").value) return showToast("Numéro Orange Money requis", "error");
+        
+        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        const shipping = total > 50000 ? 0 : 2000;
+        const newOrder = { id: Date.now(), date: new Date().toLocaleString(), items: [...cart], total: total + shipping, user: currentUser ? currentUser.name : "Invité" };
+        orders.push(newOrder);
+        
+        const points = Math.floor((total + shipping) / 1000);
+        loyaltyPoints += points;
+        if (currentUser) currentUser.loyaltyPoints = loyaltyPoints;
+        
+        cart = [];
+        saveAllData();
+        showToast(`✅ Commande validée! +${points} points fidélité`);
+        closeModal("cartModal");
+        renderProducts();
+        updateCounters();
+    }
+
+    function showProductDetail(id) {
+        const p = products.find(p => p.id === id);
+        const modal = document.getElementById("productModal");
+        document.getElementById("productModalContent").innerHTML = `
+            <h2>${p.name}</h2>
+            <img src="${p.image}" width="100%" style="border-radius:15px; margin:15px 0;" onerror="this.src='https://via.placeholder.com/400'">
+            <p><strong>💰 Prix:</strong> ${p.price.toLocaleString()} CFA</p>
+            <p><strong>📝 Description:</strong> ${p.description}</p>
+            <p><strong>⭐ Note:</strong> ${p.rating}/5</p>
+            <p><strong>📦 Stock:</strong> ${p.stock} unités</p>
+            <p><strong>🏷️ Marque:</strong> ${p.brand}</p>
+            <p><strong>📂 Catégorie:</strong> ${p.category}</p>
+            <div class="social-links" style="margin:20px 0">
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp fa-2x"></i></a>
+                <a href="#" class="social-icon instagram"><i class="fab fa-instagram fa-2x"></i></a>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-primary" onclick="addToCart(${p.id}); closeModal('productModal');"><i class="fas fa-shopping-cart"></i> Ajouter au panier</button>
+                <button class="btn btn-outline" onclick="closeModal('productModal')">Fermer</button>
+            </div>
+        `;
+        modal.style.display = "flex";
+    }
+
+    function filterByCategory(cat) { currentCategory = cat; currentPage = 1; renderProducts(); document.getElementById("categoryTitle").innerHTML = cat === "all" ? "✨ Nos Produits Locaux" : `✨ ${cat.charAt(0).toUpperCase() + cat.slice(1)}`; }
+    function applyFilters() { currentPage = 1; renderProducts(); }
+    
+    function openWishlist() {
+        const favs = products.filter(p => wishlist.includes(p.id));
+        if (favs.length === 0) showToast("Votre liste de favoris est vide", "info");
+        else alert(`💖 Mes favoris (${favs.length}):\n${favs.map(p => `- ${p.name} (${p.price.toLocaleString()} CFA)`).join("\n")}`);
+    }
+    
+    function openLoyalty() {
+        const level = loyaltyPoints >= 5000 ? "Platinum 👑" : loyaltyPoints >= 2000 ? "Gold 🥇" : loyaltyPoints >= 500 ? "Silver 🥈" : "Bronze 🥉";
+        alert(`⭐ PROGRAMME FIDÉLITÉ ⭐\n\nPoints actuels: ${loyaltyPoints}\nNiveau: ${level}\n\n📊 Avantages:\n• Bronze (500 pts): -5% sur prochain achat\n• Silver (2000 pts): -10% + livraison offerte\n• Gold (5000 pts): -15% + cadeau exclusif\n• Platinum (10000 pts): -20% + invitations VIP`);
+    }
+    
+    function openProfileModal() { document.getElementById("profileModal").style.display = "flex"; if (currentUser && currentUser.profilePhoto) document.getElementById("profilePreviewImg").src = currentUser.profilePhoto; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    document.getElementById("profilePhotoUpload").addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imgUrl = event.target.result;
+                document.getElementById("profilePreviewImg").src = imgUrl;
+                if (currentUser) { currentUser.profilePhoto = imgUrl; saveAllData(); updateProfileDisplay(); showToast("Photo de profil mise à jour !"); }
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function registerUser() {
+        const name = document.getElementById("authName").value, email = document.getElementById("authEmail").value, pass = document.getElementById("authPassword").value;
+        if (!name || !email || !pass) return showToast("Veuillez remplir tous les champs", "error");
+        if (users.find(u => u.email === email)) return showToast("Email déjà utilisé", "error");
+        const newUser = { id: Date.now(), name, email, password: pass, role: "user", active: true, profilePhoto: "", loyaltyPoints: 0, createdAt: new Date().toISOString() };
+        users.push(newUser);
+        currentUser = newUser;
+        saveAllData();
+        updateProfileDisplay();
+        showToast(`✅ Bienvenue ${name}! Votre compte a été créé.`);
+        closeModal("profileModal");
+    }
+
+    function loginUser() {
+        const email = document.getElementById("authEmail").value, pass = document.getElementById("authPassword").value;
+        const user = users.find(u => u.email === email && u.password === pass);
+        if (user && user.active) { currentUser = user; saveAllData(); updateProfileDisplay(); showToast(`👋 Bonjour ${user.name}!`); closeModal("profileModal"); }
+        else showToast("Email ou mot de passe incorrect", "error");
+    }
+
+    function logoutUser() { currentUser = null; saveAllData(); updateProfileDisplay(); showToast("🔓 Déconnexion réussie"); closeModal("profileModal"); renderProducts(); }
+
+    // Admin Functions
+    function loginAdmin() {
+        if (document.getElementById("adminPassword").value === "admin123") {
+            isAdminLoggedIn = true;
+            document.getElementById("adminLogin").style.display = "none";
+            document.getElementById("adminContent").style.display = "block";
+            document.getElementById("adminLogoutBtn").style.display = "block";
+            loadAdminData();
+            showToast("🔐 Mode administrateur activé");
+        } else showToast("Mot de passe incorrect", "error");
+    }
+
+    function logoutAdmin() {
+        isAdminLoggedIn = false;
+        document.getElementById("adminLogin").style.display = "block";
+        document.getElementById("adminContent").style.display = "none";
+        document.getElementById("adminLogoutBtn").style.display = "none";
+        document.getElementById("adminPassword").value = "";
+        showToast("🔓 Déconnexion de l'administration");
+    }
+
+    function loadAdminData() {
+        document.getElementById("totalProducts").innerText = products.length;
+        document.getElementById("totalOrders").innerText = orders.length;
+        document.getElementById("totalUsers").innerText = users.filter(u => u.role !== "admin").length;
+        document.getElementById("totalRevenue").innerText = orders.reduce((s, o) => s + o.total, 0).toLocaleString() + " CFA";
+        
+        const tbody = document.querySelector("#productsTable tbody");
+        tbody.innerHTML = products.map(p => `
+            <tr>
+                <td>${p.id}</td>
+                <td><img src="${p.image}" width="50" height="50" style="object-fit:cover; border-radius:8px;" onerror="this.src='https://via.placeholder.com/50'"></td>
+                <td>${p.name}</td>
+                <td>${p.price.toLocaleString()} CFA</td>
+                <td>${p.stock}</td>
+                <td>${p.category}</td>
+                <td><button class="btn btn-info" onclick="editProduct(${p.id})" style="padding:5px 10px; margin-right:5px;">✏️</button><button class="btn btn-danger" onclick="deleteProduct(${p.id})" style="padding:5px 10px;">🗑️</button></td>
+            </tr>
+        `).join("");
+        
+        const usersList = document.getElementById("usersList");
+        const regularUsers = users.filter(u => u.role !== "admin");
+        if (regularUsers.length === 0) usersList.innerHTML = "<p>Aucun utilisateur enregistré</p>";
+        else usersList.innerHTML = regularUsers.map(user => `
+            <div class="user-card"><div><strong>${user.name}</strong><br><small>${user.email}</small><br><small>Inscrit: ${new Date(user.createdAt).toLocaleDateString()}</small><br><small>Points: ${user.loyaltyPoints || 0}</small></div><div><span style="background:${user.active ? '#2ECC71' : '#E74C3C'}; color:white; padding:3px 10px; border-radius:20px; font-size:12px;">${user.active ? 'Actif' : 'Désactivé'}</span><button class="btn btn-info" onclick="toggleUserStatus(${user.id})" style="padding:5px 10px; margin-left:10px;">${user.active ? '🔒' : '🔓'}</button></div></div>
+        `).join("");
+    }
+
+    function toggleUserStatus(userId) { const user = users.find(u => u.id === userId); if (user) { user.active = !user.active; saveAllData(); loadAdminData(); showToast(`Utilisateur ${user.name} ${user.active ? 'activé' : 'désactivé'}`); } }
+
+    function addProduct() {
+        const name = document.getElementById("prodName").value, price = parseInt(document.getElementById("prodPrice").value);
+        if (!name || !price) return showToast("Veuillez remplir le nom et le prix", "error");
+        const newProduct = { id: Date.now(), name, price, category: document.getElementById("prodCategory").value, brand: document.getElementById("prodBrand").value || "ArtisanLocal", stock: parseInt(document.getElementById("prodStock").value) || 10, image: document.getElementById("prodImage").value || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400", rating: parseFloat(document.getElementById("prodRating").value) || 4.0, description: document.getElementById("prodDescription").value || "Produit artisanal de qualité" };
+        products.push(newProduct);
+        saveAllData();
+        loadAdminData();
+        renderProducts();
+        showToast("✅ Produit ajouté avec succès !");
+        document.getElementById("prodName").value = ""; document.getElementById("prodPrice").value = ""; document.getElementById("prodBrand").value = ""; document.getElementById("prodStock").value = ""; document.getElementById("prodImage").value = ""; document.getElementById("prodRating").value = "4.0"; document.getElementById("prodDescription").value = "";
+    }
+
+    function editProduct(id) {
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+        document.getElementById("editProductForm").style.display = "block";
+        document.getElementById("editId").value = product.id;
+        document.getElementById("editName").value = product.name;
+        document.getElementById("editPrice").value = product.price;
+        document.getElementById("editCategory").value = product.category;
+        document.getElementById("editBrand").value = product.brand;
+        document.getElementById("editStock").value = product.stock;
+        document.getElementById("editImage").value = product.image;
+        document.getElementById("editRating").value = product.rating;
+        document.getElementById("editDescription").value = product.description || "";
+        document.getElementById("editProductForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateProduct() {
+        const id = parseInt(document.getElementById("editId").value);
+        const index = products.findIndex(p => p.id === id);
+        if (index !== -1) {
+            products[index] = { ...products[index], name: document.getElementById("editName").value, price: parseInt(document.getElementById("editPrice").value), category: document.getElementById("editCategory").value, brand: document.getElementById("editBrand").value, stock: parseInt(document.getElementById("editStock").value), image: document.getElementById("editImage").value, rating: parseFloat(document.getElementById("editRating").value), description: document.getElementById("editDescription").value };
+            saveAllData();
+            loadAdminData();
+            renderProducts();
+            showToast("✅ Produit mis à jour !");
+            cancelEdit();
+        }
+    }
+
+    function cancelEdit() { document.getElementById("editProductForm").style.display = "none"; }
+    function deleteProduct(id) { if (confirm("Supprimer ce produit ?")) { products = products.filter(p => p.id !== id); saveAllData(); loadAdminData(); renderProducts(); showToast("Produit supprimé"); } }
+
+    document.getElementById("adminLink").onclick = () => document.getElementById("adminModal").style.display = "flex";
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+        const term = e.target.value.toLowerCase();
+        if (term.length > 1) {
+            const suggestions = products.filter(p => p.name.toLowerCase().includes(term)).slice(0, 5);
+            const list = document.getElementById("autocompleteList");
+            list.style.display = "block";
+            list.innerHTML = suggestions.map(p => `<div style="padding:10px; cursor:pointer; border-bottom:1px solid #eee;" onclick="document.getElementById('searchInput').value='${p.name.replace(/'/g, "\\'")}'; renderProducts(); list.style.display='none';">${p.name} - ${p.price.toLocaleString()} CFA</div>`).join("");
+        } else document.getElementById("autocompleteList").style.display = "none";
+    });
+
+    loadAllData();
+    selectPaymentMethod("card");
+    window.onclick = (e) => { if (e.target.classList.contains("modal")) e.target.style.display = "none"; };
+</script>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3><i class="fas fa-hands-helping"></i> SenCons_Loc</h3>
+            <p>Valorisation des produits locaux sénégalais</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/" target="_blank" class="social-icon facebook"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="https://wa.me/221772325318" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp fa-2x"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" class="social-icon instagram"><i class="fab fa-instagram fa-2x"></i></a>
+            </div>
+        </div>
+        <div>
+            <h3><i class="fas fa-map-marker-alt"></i> Contact</h3>
+            <p><i class="fas fa-phone"></i> +221 77 232 53 18</p>
+            <p><i class="fas fa-envelope"></i> sencons_loc@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Dakar, Tamba Sénégal</p>
+        </div>
+        <div>
+            <h3><i class="fas fa-clock"></i> Horaires</h3>
+            <p>Lundi - Vendredi: 8h - 20h</p>
+            <p>Samedi: 9h - 17h</p>
+            <p>Dimanche: Fermé</p>
+        </div>
+        <div>
+            <h3><i class="fas fa-credit-card"></i> Paiement</h3>
+            <p><i class="fas fa-credit-card"></i> Carte bancaire</p>
+            <p><i class="fas fa-waveform" style="color:#1A73E8;"></i> Wave</p>
+            <p><i class="fas fa-mobile-alt" style="color:#FF6600;"></i> Orange Money</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 SenCons_Loc - Tous droits réservés | Créé avec <i class="fas fa-heart" style="color: #E74C3C;"></i> au Sénégal</p>
+    </div>
+</footer>
+</body>
+</html>
